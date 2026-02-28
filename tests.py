@@ -1,5 +1,6 @@
 import pytest
 
+
 # класс TestBooksCollector объединяет набор тестов, которыми мы покрываем наше приложение BooksCollector
 # обязательно указывать префикс Test
 class TestBooksCollector:
@@ -22,6 +23,11 @@ class TestBooksCollector:
     # чтобы тесты были независимыми в каждом из них создавай отдельный экземпляр класса BooksCollector()
     def test_get_books_genre_empty_after_init(self, collector):
         assert collector.get_books_genre() == {}
+
+    def test_get_books_genre_returns_updated_dictionary(self, collector):
+        collector.add_new_book("Test1")
+        books = collector.get_books_genre()
+        assert books == {"Test1": ""}
 
     @pytest.mark.parametrize(
         "name, should_be_added",
@@ -68,7 +74,9 @@ class TestBooksCollector:
     def test_get_book_genre_genre_is_none(self, collector):
         assert collector.get_book_genre("Ghost") is None
 
-    def test_get_books_with_specific_genre_returns_books_when_genre_exists(self, collector):
+    def test_get_books_with_specific_genre_returns_books_when_genre_exists(
+        self, collector
+    ):
         collector.add_new_book("Test1")
         collector.set_book_genre("Test1", "Фантастика")
         collector.add_new_book("Test2")
@@ -80,7 +88,9 @@ class TestBooksCollector:
         assert "Test1" in result
         assert "Test2" in result
 
-    def test_get_books_with_specific_genre_returns_empty_when_genre_not_found(self, collector):
+    def test_get_books_with_specific_genre_returns_empty_when_genre_not_found(
+        self, collector
+    ):
         collector.add_new_book("Test1")
         collector.set_book_genre("Test1", "Комедии")
         collector.add_new_book("Test2")
@@ -99,7 +109,9 @@ class TestBooksCollector:
             ("Детективы", False),
         ],
     )
-    def test_get_books_for_children_filters_by_age_rating(self, collector, genre, should_be_in_list):
+    def test_get_books_for_children_filters_by_age_rating(
+        self, collector, genre, should_be_in_list
+    ):
         name = "TestBook"
         collector.add_new_book(name)
         collector.set_book_genre(name, genre)
